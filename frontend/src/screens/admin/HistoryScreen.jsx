@@ -30,7 +30,7 @@ const HistoryScreen = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [filters, setFilters] = useState({
-    city: '',
+    location: '', // Changed from 'city' to 'location'
     riskLevel: '',
     dateFrom: '',
     dateTo: '',
@@ -72,10 +72,12 @@ const HistoryScreen = () => {
       );
     }
 
-    if (filters.city.trim() !== '') {
-      filtered = filtered.filter(assessment => 
-        assessment.user?.city?.toLowerCase().includes(filters.city.toLowerCase())
-      );
+    // Updated to filter by assessment location instead of user city
+    if (filters.location.trim() !== '') {
+      filtered = filtered.filter(assessment => {
+        const location = assessment.assessment?.location || assessment.location;
+        return location?.toLowerCase().includes(filters.location.toLowerCase());
+      });
     }
 
     if (filters.riskLevel !== '') {
@@ -123,7 +125,7 @@ const HistoryScreen = () => {
 
   const clearFilters = () => {
     setFilters({
-      city: '',
+      location: '', // Changed from 'city' to 'location'
       riskLevel: '',
       dateFrom: '',
       dateTo: '',
@@ -242,7 +244,7 @@ const HistoryScreen = () => {
         <View style={styles.detailItem}>
           <Ionicons name="location-outline" size={16} color="#3b82f6" />
           <Text style={styles.detailText}>
-            {item.user?.city || 'Unknown location'}
+            {item.assessment?.location || item.location || 'Unknown location'}
           </Text>
         </View>
       </View>
@@ -376,13 +378,13 @@ const HistoryScreen = () => {
         <View style={styles.filtersContainer}>
           <ScrollView style={styles.filtersScroll}>
             <View style={styles.filterGroup}>
-              <Text style={styles.filterLabel}>City</Text>
+              <Text style={styles.filterLabel}>Location</Text>
               <TextInput
                 style={styles.filterInput}
-                placeholder="Enter city name..."
+                placeholder="Enter location..."
                 placeholderTextColor="#9ca3af"
-                value={filters.city}
-                onChangeText={(value) => setFilters(prev => ({ ...prev, city: value }))}
+                value={filters.location}
+                onChangeText={(value) => setFilters(prev => ({ ...prev, location: value }))}
               />
             </View>
 
@@ -496,7 +498,7 @@ const HistoryScreen = () => {
                   <Text style={styles.sectionTitle}>User Information</Text>
                   {renderDetailItem('Name', selectedAssessment.user?.name, 'person-outline')}
                   {renderDetailItem('Email', selectedAssessment.user?.email, 'mail-outline')}
-                  {renderDetailItem('Location', selectedAssessment.user?.city, 'location-outline')}
+                  {renderDetailItem('Location', selectedAssessment.assessment?.location || selectedAssessment.location, 'location-outline')}
                   {renderDetailItem('Age', selectedAssessment.user?.age, 'calendar-outline')}
                 </View>
 
