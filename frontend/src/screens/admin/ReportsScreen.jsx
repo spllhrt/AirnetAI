@@ -148,7 +148,7 @@ const ReportsScreen = () => {
     switch (type) {
       case 'Smoke': return 'cloud-outline';
       case 'Dust': return 'leaf-outline';
-      case 'Odor': return 'nose-outline';
+      case 'Odor': return 'alert-circle-outline';
       case 'Chemical Leak': return 'warning-outline';
       case 'Others': return 'help-circle-outline';
       default: return 'document-outline';
