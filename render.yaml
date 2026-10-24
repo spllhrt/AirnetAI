@@ -1,0 +1,44 @@
+services:
+  # ─── Node.js Express API ───────────────────────────────────────────────────
+  - type: web
+    name: airnetai-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      # Set this to the airnetai-python service URL after it is deployed,
+      # e.g. https://airnetai-python.onrender.com
+      - key: PYTHON_URL
+        sync: false
+      - key: PORT
+        value: "10000"
+      - key: DB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_TIME
+        value: 7d
+      - key: COOKIE_EXPIRES_TIME
+        value: "7"
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  # ─── Python Flask ML classifier ────────────────────────────────────────────
+  - type: web
+    name: airnetai-python
+    runtime: python
+    rootDir: backend/python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PORT
+        value: "10000"

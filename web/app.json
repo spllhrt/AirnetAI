@@ -26,7 +26,7 @@
       "favicon": "./assets/favicon.png"
     },
     "extra": {
-      "API_URL": "/api"
+      "API_URL": "https://airnetai-backend.onrender.com/api"
     },
     "plugins": [
       "expo-secure-store"
