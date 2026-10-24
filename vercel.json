@@ -22,7 +22,6 @@
     },
     "web": {
       "root": "web",
-      "framework": "expo",
       "buildCommand": "npx expo export --platform web",
       "outputDirectory": "dist"
     }
