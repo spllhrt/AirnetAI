@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "installCommand": "npm install",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "python",
+          "format": "url",
+          "env": "PYTHON_URL"
+        }
+      ]
+    },
+    "python": {
+      "root": "backend/python",
+      "runtime": "python",
+      "installCommand": "pip install -r requirements.txt",
+      "buildCommand": "",
+      "entrypoint": "app.py"
+    },
+    "web": {
+      "root": "web",
+      "framework": "expo",
+      "buildCommand": "npx expo export --platform web",
+      "outputDirectory": "dist"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "web" }
+    }
+  ]
+}
