@@ -4,7 +4,6 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "installCommand": "npm install",
       "bindings": [
         {
           "type": "service",
