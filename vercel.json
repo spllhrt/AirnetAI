@@ -18,7 +18,6 @@
       "root": "backend/python",
       "runtime": "python",
       "installCommand": "pip install -r requirements.txt",
-      "buildCommand": "",
       "entrypoint": "app.py"
     },
     "web": {
