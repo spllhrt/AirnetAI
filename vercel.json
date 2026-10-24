@@ -6,5 +6,13 @@
       "buildCommand": "npx expo export --platform web",
       "outputDirectory": "dist"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
 }
